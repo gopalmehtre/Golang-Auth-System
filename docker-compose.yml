@@ -1,0 +1,21 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: go-auth-system
+    
+    # Interactive terminal is required for the CLI
+    stdin_open: true
+    tty: true
+    
+    environment:
+      - DB_PATH=/data/auth.db
+    
+    volumes:
+      # Named volume keeps the SQLite database across container restarts
+      - auth_data:/data
+
+volumes:
+  auth_data:
+    driver: local

@@ -1,0 +1,19 @@
+# Normalize line endings for all text files to LF on commit
+* text=auto eol=lf
+
+# Treat Go source and related files explicitly as text with LF
+*.go     text eol=lf
+*.mod    text eol=lf
+*.sum    text eol=lf
+*.txt    text eol=lf
+*.md     text eol=lf
+*.yml    text eol=lf
+*.yaml   text eol=lf
+*.json   text eol=lf
+*.sh     text eol=lf
+
+# Binaries — no line-ending conversion
+*.exe    binary
+*.db     binary
+*.sqlite binary
+*.png    binary

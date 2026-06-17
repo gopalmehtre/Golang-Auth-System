@@ -1,0 +1,43 @@
+# ── Compiled binaries ─────────────────────────────────────────────────────────
+go-auth-system
+go-auth-system.exe
+main
+main.exe
+*.exe
+*.out
+*.test
+
+# ── Database files ─────────────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+/data/
+
+# ── Go toolchain artifacts ─────────────────────────────────────────────────────
+# vendor/ is committed intentionally (offline builds in Docker)
+# but test cache and coverage files should not be
+*.prof
+coverage.out
+coverage.html
+
+# ── CLI history file (readline) ───────────────────────────────────────────────
+/tmp/go-auth-history
+go-auth-history
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+.env
+.env.*
+docker-compose.override.yml
+
+# ── IDE / editor ──────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── OS junk ───────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
