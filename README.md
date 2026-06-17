@@ -196,11 +196,45 @@ go-auth-system/
 ├── migrations/
 │   └── 001_init.sql            # Reference schema (GORM auto-migrates)
 │
+├── vendor/                     # Vendored dependencies (committed intentionally)
+│   ├── github.com/
+│   ├── golang.org/
+│   └── gorm.io/
+│
 ├── Dockerfile                  # Multi-stage build (builder + alpine runtime)
 ├── docker-compose.yml          # App service with stdin_open + tty for interactive use
 ├── go.mod
 ├── go.sum
 └── README.md
+```
+
+---
+
+## Dependency Management
+
+This project uses **Go's vendor mode** — all third-party dependencies are copied into the `vendor/` directory and committed to the repository.
+
+### Why vendor/ is committed
+
+| Reason | Detail |
+|--------|--------|
+| **Offline Docker builds** | The `Dockerfile` builds with `-mod=vendor`, so `go build` never reaches the internet. This makes builds reproducible and fast, even in air-gapped CI/CD environments. |
+| **No `go mod download` needed** | Anyone cloning the repo can build immediately without fetching dependencies. |
+| **Tamper-proof builds** | The exact source code of every dependency is visible and auditable in the repo. No supply-chain surprises from a registry going down or a package being yanked. |
+
+### Adding or updating a dependency
+
+```bash
+# Add a new dependency
+go get github.com/some/package
+
+# Re-vendor everything
+go mod tidy
+go mod vendor
+
+# Commit the result
+git add vendor/ go.mod go.sum
+git commit -m "chore: add/update dependency"
 ```
 
 ---
